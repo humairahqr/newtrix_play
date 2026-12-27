@@ -286,9 +286,9 @@ body .feature-strip .feature{background:#fff;border:1px solid #d5e5ea;border-top
 body .feature-strip .feature:nth-child(2){animation-delay:.12s}
 body .feature-strip .feature:nth-child(3){animation-delay:.24s}
 body .feature-strip .feature:nth-child(4){animation-delay:.36s}
-body .feature-strip .feature:hover{translate:0 -10px;border-top-color:#e8795a;box-shadow:0 22px 40px rgba(23,63,77,.24)}
+body .feature-strip .feature.np-up,body .feature-strip .feature:hover{translate:0 -10px;border-top-color:#e8795a;box-shadow:0 22px 40px rgba(23,63,77,.24)}
 .feature .feature-icon{transition:background .25s,color .25s,scale .25s}
-.feature:hover .feature-icon{background:#367588;color:#fff;scale:1.12}
+.feature.np-up .feature-icon,.feature:hover .feature-icon{background:#367588;color:#fff;scale:1.12}
 @keyframes np-pop{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body .feature-strip .feature{animation:none;transition:none}}
 </style>
@@ -297,7 +297,7 @@ body .feature-strip .feature:hover{translate:0 -10px;border-top-color:#e8795a;bo
 <body>
     <header class="navbar" id="site-header" lang="en">
     <a href="index.html" class="brand">
-        <span class="brand-icon" aria-hidden="true">⚛</span>
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.4" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.7" fill="#fff" stroke="none"/></svg></span>
 <span class="brand-text">
     <strong data-en="Newtrix Play"
             data-bm="Newtrix Play">
@@ -416,9 +416,9 @@ body .feature-strip .feature:hover{translate:0 -10px;border-top-color:#e8795a;bo
                 <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div>
                 <h3 data-en="Force and mass sliders"
                     data-bm="Slider daya dan jisim">Force and mass sliders</h3>
-                <p data-en="Change force from 0–100 N and mass from 10–100 kg."
-                   data-bm="Ubah daya 0–100 N dan jisim 10–100 kg.">
-                    Change force from 0–100 N and mass from 10–100 kg.
+                <p data-en="Change force from 0–100 N and mass from 1–100 kg."
+                   data-bm="Ubah daya 0–100 N dan jisim 1–100 kg.">
+                    Change force from 0–100 N and mass from 1–100 kg.
                 </p>
             </div>
 
@@ -599,6 +599,16 @@ body .feature-strip .feature:hover{translate:0 -10px;border-top-color:#e8795a;bo
   new MutationObserver(setTitle).observe(header, { attributes: true, attributeFilter: ['lang'] });
   setTitle();
 })();
+</script>
+<script>
+// iPad dan telefon tiada cursor: kad naik bila disentuh
+document.addEventListener('click', event => {
+    const card = event.target.closest('.feature-strip .feature');
+    document.querySelectorAll('.feature-strip .feature').forEach(item => {
+        item.classList.toggle('np-up', item === card && !item.classList.contains('np-up'));
+    });
+});
+document.querySelectorAll('.feature-strip .feature').forEach(item => { item.style.cursor = 'pointer'; });
 </script>
 </body>
 </html>
