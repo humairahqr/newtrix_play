@@ -517,7 +517,6 @@ body:has(#np-student-section) main > .learning-section{
           <small data-np-bm="Cabaran Newtrix Play" data-np-en="Newtrix Play Challenge">Cabaran Newtrix Play</small>
           <h2 data-np-bm="Uji Kefahaman Anda!" data-np-en="Test Your Understanding!">Uji Kefahaman Anda</h2>
           <p data-np-bm="Jawab lima soalan berikut. Pilih jawapan yang paling tepat, kemudian teliti maklum balas dan pengiraan yang disediakan." data-np-en="Answer the following five questions. Select the most accurate answer, then review the feedback and calculations provided.">Jawab lima soalan berikut. Pilih jawapan yang paling tepat, kemudian teliti maklum balas dan pengiraan yang disediakan.</p>
-          <button type="button" id="soundToggle" aria-pressed="true" style="align-self:flex-start;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700">🔊</button>
           <div class="formula">
             <div class="big">F = ma</div>
             <ul>
@@ -804,12 +803,6 @@ body:has(#np-student-section) main > .learning-section{
     language=newLanguage;
     translateStatic();renderCases();renderQuiz();
   }
-  const soundBtn=root.querySelector("#soundToggle");
-  soundBtn.setAttribute("aria-label","Sound / Bunyi");
-  soundBtn.addEventListener("click",()=>{
-    soundOn=!soundOn;soundBtn.textContent=soundOn?"🔊":"🔇";
-    soundBtn.setAttribute("aria-pressed",String(soundOn));
-  });
   translateStatic();renderCases();renderQuiz();
   // Use the existing homepage EN/BM handler; retain scenario and quiz selections.
   if(document.getElementById("site-header")){
